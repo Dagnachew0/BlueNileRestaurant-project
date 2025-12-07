@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blue Nile Restaurant • Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!--
+  Home.html — Blue Nile Restaurant
+
+  Purpose: Landing page / hero section with quick links and a reservation modal.
+
+  Key elements:
+  - .hero: main banner area
+  - .quick-links: small cards with contact/address/social info
+  - makeReservation() / openReservation(): opens the reservation modal (shared code in script.js)
+
+  Note: Reservation modal markup is included at the bottom and uses the same IDs (`reservation`, `reservation-form`) as Menu.html so behavior is shared.
+  -->
+
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <a class="logo" href="Home.html" aria-label="Blue Nile Restaurant">
+        <img class="logo-img" src="image/logo.png" alt="Blue Nile logo" />
+        <span class="logo-text">Blue Nile</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="#" onclick="openReservation();return false;">Reservation</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-primary" onclick="makeReservation()">Reserve Now</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" role="banner">
+    <div class="hero-inner">
+      <h1>WELCOME TO BLUE NILE RESTAURANT</h1>
+      <p>Authentic Ethiopian flavors with global favorites — dine in, delivery, or pickup.</p>
+      <div class="cta">
+        <button class="btn btn-primary" onclick="makeReservation()">Make a Reservation</button>
+        <a class="btn btn-outline" href="menu.html">View Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Concept -->
+  <section class="section" id="concept">
+    <h2>Our Concept</h2>
+    <div class="card">
+      <p class="lead">
+        We blend tradition and creativity. Explore Ethiopian classics like <em>Doro-Wat</em>, <em>Kitfo</em>, and
+        <em>Misir Wot</em>, plus Italian, Asian, and Western-inspired plates. Fresh ingredients, warm hospitality,
+        and easy online ordering.
+      </p>
+      <div class="view-menu">
+        <a href="menu.html" aria-label="Go to the full menu">VIEW MENU</a>
+      </div>
+    </div>
+
+    <!-- Quick links row per wireframe -->
+    <div class="quick-links" id="contact">
+      <div class="quick">
+        <strong>Contact</strong>
+        <span>Email: <a href="mailto:info@bluenile.example">info@bluenile.example</a></span>
+        <span>Phone: <a href="tel:+16145551234">(614) 555-1234</a></span>
+      </div>
+      <div class="quick">
+        <strong>Social Media</strong>
+        <span><a href="#" aria-label="Instagram">Instagram</a></span>
+        <span><a href="#" aria-label="Facebook">Facebook</a></span>
+      </div>
+      <div class="quick">
+        <strong>Address</strong>
+        <!-- Updated to match Menu.html addresses -->
+        <span>550 E Spring St, Columbus, OH 43215</span>
+        <span>111 S Grant Ave, Columbus, OH 43215</span>
+      </div>
+      <div class="quick">
+        <strong>Google Map</strong>
+        <span><a href="https://maps.google.com" target="_blank" rel="noopener">Open Map</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Contact us</strong><br />
+        Email: <a href="mailto:info@bluenile.example">info@bluenile.example</a><br />
+        Phone: <a href="tel:+16145551234">(614) 555-1234</a>
+      </div>
+      <div>
+        <strong>Address</strong><br />
+        <!-- Updated to match Menu.html addresses -->
+        Street address: 550 E Spring St<br />Columbus, OH 43215<br />
+        Street address: 111 S Grant Ave<br />Columbus, OH 43215
+      </div>
+      <div>
+        <strong>Quick Links</strong><br />
+        <a href="menu.html">Menu</a> · <a href="#" onclick="openReservation();return false;">Reservation</a> · <a href="#">FAQ</a>
+      </div>
+    </div>
+    <div class="section" style="padding-top:0">
+      <small class="muted">© <span id="year"></span> Blue Nile Restaurant.</small>
+    </div>
+  </footer>
+
+  <!-- Reservation Modal (same behavior as Menu.html) -->
+  <div class="dialog" id="reservation" style="display:none;">
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="reservation-title">
+      <h3 id="reservation-title">Make a Reservation</h3>
+      <form id="reservation-form">
+        <label>
+          Name<br />
+          <input type="text" id="res-name" required />
+        </label>
+        <label>
+          Phone or Email<br />
+          <input type="text" id="res-contact" required />
+        </label>
+        <label>
+          Date<br />
+          <input type="date" id="res-date" required />
+        </label>
+        <label>
+          Time<br />
+          <input type="time" id="res-time" required />
+        </label>
+        <label>
+          Party size<br />
+          <input type="number" id="res-party" min="1" value="2" required />
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeReservation()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Request Reservation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+ </body>
+ </html>

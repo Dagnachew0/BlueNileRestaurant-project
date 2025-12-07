@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blue Nile Restaurant • Menu</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!--
+    Menu.html — Blue Nile Restaurant
+
+    Purpose: Presents the menu with cuisine tabs, menu cards, placing options, and checkout/reservation modals.
+
+    Key IDs and classes used by JavaScript (script.js):
+    - .tabs .tab and section[role="tabpanel"]: tab switching UI
+    - .menu-card: each item card; has data-description attribute used for details dialog
+    - .menu-thumb: item image used by the details dialog
+    - .option (data-value): placing option buttons (dining/delivery/pickup)
+    - #checkout: checkout modal (form id="checkout-form")
+    - #reservation: reservation modal (form id="reservation-form")
+    - #contact: contact modal (form id="contact-form")
+    - #details: details modal (populated by viewDetails)
+
+    Notes:
+    - Descriptions are stored in `data-description` on each `.menu-card` so they are only shown in the details modal.
+    - Image src values should be relative paths for browsers to load images reliably (e.g., "image/Doro-Wat.jpg").
+    - All modal show/hide behavior and form handling is implemented in `script.js`.
+  -->
+
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <div class="logo">Blue Nile</div>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="Menu.html" aria-current="page">Menu</a></li>
+          <li><a href="#" onclick="openReservation();return false;">Reservation</a></li>
+          <li><a href="#" onclick="openContact();return false;">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-primary" onclick="openReservation()">Reserve Now</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <h1>Menu</h1>
+    <p class="notice">Browse by cuisine: Ethiopian, Asian, and Western.</p>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist" aria-label="Cuisine Tabs">
+      <button class="tab" role="tab" aria-selected="true" id="tab-ethiopian" data-tab="ethiopian">Ethiopian Foods</button>
+      <button class="tab" role="tab" aria-selected="false" id="tab-asian" data-tab="asian">Asian Foods</button>
+      <button class="tab" role="tab" aria-selected="false" id="tab-western" data-tab="western">Western Foods</button>
+    </div>
+
+    <!-- Ethiopian -->
+    <section id="panel-ethiopian" role="tabpanel" aria-labelledby="tab-ethiopian">
+      <div class="grid">
+        <!-- Doro-Wat -->
+        <article class="menu-card" data-description="Chicken thighs, clarified butter, onion, garlic, ginger, berbere, egg, salt.">
+          <img class="menu-thumb" src="image/Doro-Wat.jpg" alt="Doro-Wat stew with egg" />
+          <div>
+            <h3>Doro-Wat</h3>
+            <div class="menu-actions">
+              <span class="price">$16.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Doro-Wat')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Doro-Wat',16.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kitfo -->
+        <article class="menu-card" data-description="Beef, clarified butter, berbere/mītmitā, lemon, salt.">
+          <img class="menu-thumb" src="image/Kitfo.jpg" alt="Kitfo seasoned beef" />
+          <div>
+            <h3>Kitfo</h3>
+            <div class="menu-actions">
+              <span class="price">$17.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Kitfo')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Kitfo',17.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tibs -->
+        <article class="menu-card" data-description="Beef, clarified butter, onion, garlic, ginger, berbere, cilantro, salt.">
+          <img class="menu-thumb" src="image/Tibs.jpg" alt="Sautéed beef tibs" />
+          <div>
+            <h3>Tibs</h3>
+            <div class="menu-actions">
+              <span class="price">$15.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Tibs')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Tibs',15.49)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Misir Wot -->
+        <article class="menu-card" data-description="Red lentils, clarified butter/olive oil, garlic, tomato, berbere, salt.">
+          <img class="menu-thumb" src="image/Misir-Wat.jpg" alt="Misir Wot red lentils" />
+          <div>
+            <h3>Misir Wot (V)</h3>
+            <div class="menu-actions">
+              <span class="price">$13.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Misir Wot')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Misir Wot',13.49)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Atkilt -->
+        <article class="menu-card" data-description="Cabbage, potatoes, carrot, onion, garlic, ginger, berbere, cilantro.">
+          <img class="menu-thumb" src="image/Atkilt.jpg" alt="Atkilt cabbage and potatoes" />
+          <div>
+            <h3>Atkilt (V)</h3>
+            <div class="menu-actions">
+              <span class="price">$12.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Atkilt')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Atkilt',12.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Siga Wot -->
+        <article class="menu-card" data-description="Beef, clarified butter, onion, garlic, ginger, tomato, berbere, salt.">
+          <img class="menu-thumb" src="image/Siga-Wat.jpg" alt="Siga Wot beef stew" />
+          <div>
+            <h3>Siga Wot</h3>
+            <div class="menu-actions">
+              <span class="price">$16.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Siga Wot')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Siga Wot',16.49)">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Western -->
+    <section id="panel-western" role="tabpanel" aria-labelledby="tab-western" hidden>
+      <div class="grid">
+        <!-- Moved Italian items here (paths adjusted to use "image/") -->
+        <article class="menu-card" data-description="Spinach, corn, ricotta, egg, flour tortillas, tomatoes, basil & seasoning.">
+          <img class="menu-thumb" src="image/italian-wraps.jpeg" alt="Italian wraps" />
+          <div>
+            <h3>Italian Wraps (V)</h3>
+            <div class="menu-actions">
+              <span class="price">$11.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Italian Wraps')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Italian Wraps',11.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-description="Boneless chicken breast, Italian dressing, breadcrumbs.">
+          <img class="menu-thumb" src="image/italian-chicken.jpeg" alt="Italian chicken breast" />
+          <div>
+            <h3>Italian Chicken</h3>
+            <div class="menu-actions">
+              <span class="price">$15.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Italian Chicken')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Italian Chicken',15.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-description="Olive oil, Italian dressing, provolone, deli ham, pepperoni, tomatoes.">
+          <img class="menu-thumb" src="image/italian-panini.jpeg" alt="Italian panini" />
+          <div>
+            <h3>Italian Panini</h3>
+            <div class="menu-actions">
+              <span class="price">$12.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Italian Panini')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Italian Panini',12.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-description="seasoned ground beef, cooked rice, tomato soup">
+          <img class="menu-thumb" src="image/cabbageroll.jpg" alt="Cabbage Rolls" />
+          <div>
+            <h3>Cabbage Rolls</h3>
+            <div class="menu-actions">
+              <span class="price">$13.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Cabbage Rolls')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Cabbage Rolls',13.49)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-description="hand cut fries, cumin, cayenne pepper, fresh thyme, dried dill, paprika">
+          <img class="menu-thumb" src="image/Greek Fries.jpg" alt="Greek Fries" />
+          <div>
+            <h3>Greek Fries</h3>
+            <div class="menu-actions">
+              <span class="price">$6.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Greek Fries')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Greek Fries',6.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-description="red tomato, white mozzarella, green basil, cheese, garlic powder">
+          <img class="menu-thumb" src="image/Margherita Pizza.jpg" alt="Margherita Pizza" />
+          <div>
+            <h3>Margherita Pizza</h3>
+            <div class="menu-actions">
+              <span class="price">$11.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Margherita Pizza')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Margherita Pizza',11.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-description="Salad, egg, ham, mushrooms, grilled meat">
+          <img class="menu-thumb" src="image/Ovcharska salad.jpg" alt="Ovcharaska Salad" />
+          <div>
+            <h3>Ovcharaska Salad</h3>
+            <div class="menu-actions">
+              <span class="price">$9.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Ovcharaska Salad')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Ovcharaska Salad',9.49)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-description="meat, tomato, garlic, onion">
+          <img class="menu-thumb" src="image/Greek Meatballs.jpg" alt="Greek Meatball" />
+          <div>
+            <h3>Greek Meatball</h3>
+            <div class="menu-actions">
+              <span class="price">$12.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Greek Meatball')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Greek Meatball',12.49)">Add</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Asian -->
+    <section id="panel-asian" role="tabpanel" aria-labelledby="tab-asian" hidden>
+      <div class="grid">
+        <!-- Thai Drunken Noodles with Beef -->
+        <article class="menu-card" data-description="Soy sauce, Oyster sauce, Brown sugar, Ginger root, Garlic, Canola oil, Beef, Thai red chiles, Basil leaves">
+          <img class="menu-thumb" src="image/Thai-Drunken-Noodles.jpg" alt="Thai Drunken Noodles with Beef" />
+          <div>
+            <h3>Thai Drunken Noodles with Beef</h3>
+            <div class="menu-actions">
+              <span class="price">$13.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Thai Drunken Noodles with Beef')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Thai Drunken Noodles with Beef',13.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Easy Pad Thai -->
+        <article class="menu-card" data-description="Rice noodle, Pork, Canola oil, Garlic, Egg, Onion, Vinegar, Sugar, Chili garlic sauce, Cilantro">
+          <img class="menu-thumb" src="image/Pad Thai.jpg" alt="Easy Pad Thai" />
+          <div>
+            <h3>Easy Pad Thai</h3>
+            <div class="menu-actions">
+              <span class="price">$12.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Easy Pad Thai')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Easy Pad Thai',12.49)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Korean Pulled Pork Tacos -->
+        <article class="menu-card" data-description="Sodium soy sauce, Brown sugar, Sesame oil, Baking cocoa, Chili powder, Garlic cloves (minced), Ginger, Pork, Onion, Tortillas">
+          <img class="menu-thumb" src="image/Korean-Pulled-Pork-Tacos.jpg" alt="Korean Pulled Pork Tacos" />
+          <div>
+            <h3>Korean Pulled Pork Tacos</h3>
+            <div class="menu-actions">
+              <span class="price">$11.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Korean Pulled Pork Tacos')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Korean Pulled Pork Tacos',11.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Malai Kofta -->
+        <article class="menu-card" data-description="Potatoes, Cottage cheese, Salt, Tomato, Raisins, Yogurt, Cashews, Ginger, Garlic, Chili powder, Garam masala, Sugar">
+          <img class="menu-thumb" src="image/Malai-Kofta.jpg" alt="Malai Kofta" />
+          <div>
+            <h3>Malai Kofta</h3>
+            <div class="menu-actions">
+              <span class="price">$13.49</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Malai Kofta')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Malai Kofta',13.49)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pork and Bok Choy Udon Soup -->
+        <article class="menu-card" data-description="Japanese udon noodles, Bok choy, Pork, Sodium chicken broth, Soy sauce, Ginger root, Garlic, Sriracha sauce">
+          <img class="menu-thumb" src="image/pork Bok Choy Udon Soup.jpg" alt="Pork and Bok Choy Udon Soup" />
+          <div>
+            <h3>Pork and Bok Choy Udon Soup</h3>
+            <div class="menu-actions">
+              <span class="price">$12.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Pork and Bok Choy Udon Soup')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Pork and Bok Choy Udon Soup',12.99)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gingered Short Ribs with Green Rice -->
+        <article class="menu-card" data-description="Beef broth, Soy sauce, Honey, Rice vinegar, Ginger root, Garlic cloves, Carrots, Onion, Bone beef ribs, Salt, Pepper, Brown rice, Green onion, Cilantro, Jalapeños, Grated limes, Cornstarch">
+          <img class="menu-thumb" src="image/GingeredShortRibsWithGreenRice.jpg" alt="Gingered Short Ribs with Green Rice" />
+          <div>
+            <h3>Gingered Short Ribs with Green Rice</h3>
+            <div class="menu-actions">
+              <span class="price">$18.99</span>
+              <button class="btn btn-ghost" onclick="viewDetails('Gingered Short Ribs with Green Rice')">View Details</button>
+              <button class="btn btn-primary" onclick="addToCart('Gingered Short Ribs with Green Rice',18.99)">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Desserts + Placing Options -->
+    <div class="split">
+      <section class="panel">
+        <h2>Desserts</h2>
+        <div class="grid">
+        
+          <article class="menu-card" data-description="All-purpose flour, Sugar, Eggs, Fat-free milk, Vegetable oil, Butter or margarine, Cinnamon, Apple, Fresh raspberries, Fresh blueberries">
+            <img class="menu-thumb" src="image/bakedApple.jpg" alt="Baked Apple Pancake" />
+            <div>
+              <h3>Baked Apple Pancake</h3>
+              <div class="menu-actions">
+                <span class="price">$8.50</span>
+                <button class="btn btn-ghost" onclick="viewDetails('Baked Apple Pancake')">View Details</button>
+                <button class="btn btn-primary" onclick="addToCart('Baked Apple Pancake',8.5)">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-description="Kellogg’s Rice Krispies Cereal, Sugar, All-purpose flour, Unsweetened cocoa powder, Salt, Chopped pecans, Vegetable oil, Eggs, Fat-free milk, Vanilla">
+            <img class="menu-thumb" src="image/brownie.jpg" alt="Brownies" />
+            <div>
+              <h3>Brownies</h3>
+              <div class="menu-actions">
+                <span class="price">$4.50</span>
+                <button class="btn btn-ghost" onclick="viewDetails('Brownies')">View Details</button>
+                <button class="btn btn-primary" onclick="addToCart('Brownies',4.5)">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-description="Light corn syrup, Sugar, Peanut butter, Kellogg’s cocoa Krispies cereal, Semi-sweet chocolate morsels, Butterscotch chips">
+            <img class="menu-thumb" src="image/chocolate scotcheroos.jpg" alt="Chocolate Scotcheroos" />
+            <div>
+              <h3>Chocolate Scotcheroos</h3>
+              <div class="menu-actions">
+                <span class="price">$5.50</span>
+                <button class="btn btn-ghost" onclick="viewDetails('Chocolate Scotcheroos')">View Details</button>
+                <button class="btn btn-primary" onclick="addToCart('Chocolate Scotcheroos',5.5)">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-description="Kellogg’s Rice Krispies Cereal, All-purpose flour, Salt, Margarine or butter, Milk, Flour, Cinnamon, Nutmeg, Sugar, Apple, Lemon juice, Powdered sugar">
+            <img class="menu-thumb" src="image/Iced Apple Squares.jpg" alt="Iced Apple Square" />
+            <div>
+              <h3>Iced Apple Square</h3>
+              <div class="menu-actions">
+                <span class="price">$4.99</span>
+                <button class="btn btn-ghost" onclick="viewDetails('Iced Apple Square')">View Details</button>
+                <button class="btn btn-primary" onclick="addToCart('Iced Apple Square',4.99)">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-description="Creamy peanut butter, Butter or margarine, Sugar, Fat free milk, Kellogg’s rice Krispies Cereal, Semi-sweet chocolate morsels">
+            <img class="menu-thumb" src="image/peanut Butter Bars.jpg" alt="Peanut Butter Bars" />
+            <div>
+              <h3>Peanut Butter Bars</h3>
+              <div class="menu-actions">
+                <span class="price">$5.99</span>
+                <button class="btn btn-ghost" onclick="viewDetails('Peanut Butter Bars')">View Details</button>
+                <button class="btn btn-primary" onclick="addToCart('Peanut Butter Bars',5.99)">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-description="Kellogg’s Grahams original, JET-PUFFED Miniature Marshmallows, Semi-sweet chocolate morsels, Light Corn syrup, Butter or margarine, Crunchy peanut butter, Kellogg’s rice Krispies cereal">
+            <img class="menu-thumb" src="image/Chocolate Yummies.jpg" alt="Chocolate Yummies" />
+            <div>
+              <h3>Chocolate Yummies</h3>
+              <div class="menu-actions">
+                <span class="price">$4.49</span>
+                <button class="btn btn-ghost" onclick="viewDetails('Chocolate Yummies')">View Details</button>
+                <button class="btn btn-primary" onclick="addToCart('Chocolate Yummies',4.49)">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-description="Cubed multi-grain, Finely chopped ham, Shredded sharp cheddar cheese, Fat free milk, Dried sage leaves, Salt, Pepper, Kellogg’s Rice Krispies Cereal, Parmesan cheese">
+            <img class="menu-thumb" src="image/Egg ceptional Egg bake.jpg" alt="Egg-ceptional Egg Bake" />
+            <div>
+              <h3>Egg-ceptional Egg Bake</h3>
+              <div class="menu-actions">
+                <span class="price">$7.99</span>
+                <button class="btn btn-ghost" onclick="viewDetails('Egg-ceptional Egg Bake')">View Details</button>
+                <button class="btn btn-primary" onclick="addToCart('Egg-ceptional Egg Bake',7.99)">Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Placing Option</h2>
+        <div class="options" role="group" aria-label="Placing options">
+          <button class="option" type="button" data-value="dining" aria-pressed="true">Dining</button>
+          <button class="option" type="button" data-value="delivery" aria-pressed="false">Delivery</button>
+          <button class="option" type="button" data-value="pickup" aria-pressed="false">Pickup</button>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="openCheckout()">Proceed to pay online</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Map: Find restaurants within 20 miles (moved below Desserts) -->
+    <section id="map-section" class="panel" aria-label="Map - Find restaurants near you">
+      <h2>Find restaurants near you (20 miles)</h2>
+      <div class="map-controls">
+        <button id="find-nearby" class="btn btn-primary" type="button">Find restaurants near me</button>
+        <span id="map-status" class="muted">Allow location to show nearby restaurants.</span>
+      </div>
+      <!-- Debug panel (visible during development) -->
+      <div style="margin-top:8px;">
+        <strong>Debug</strong>
+        <pre id="map-debug" style="background:#111;color:#eee;padding:8px;max-height:120px;overflow:auto;font-size:12px;">No debug messages yet.</pre>
+      </div>
+      <div class="map-with-list" style="display:flex;gap:16px;align-items:flex-start;">
+        <div id="map" style="flex:1;min-height:360px;background:#eee;border:1px solid #ccc"></div>
+        <aside style="width:320px;max-height:360px;overflow:auto;border:1px solid #eee;padding:8px;">
+          <h3>Results</h3>
+          <div id="places-list">No results yet.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <strong>Contact us</strong><br />
+          Email: <a href="mailto:info@bluenile.example">info@bluenile.example</a><br />
+          Phone: <a href="tel:+16145551234">(614) 555-1234</a>
+        </div>
+        <div>
+          <strong>Address</strong><br />
+          Street address: 550 Eat Spring street<br />Columbus, OH 43215<br />
+          Street address: 111 South Grant Ave<br />Columbus, OH 43215
+        </div>
+        <div>
+          <strong>Quick Links</strong><br />
+          <a href="menu.html">Menu</a> · <a href="index.html#reservation">Reservation</a> · <a href="#">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div class="dialog" id="checkout">
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+        <h3 id="checkout-title">Checkout (Demo)</h3>
+        <p class="muted">Demo only — do not enter real card data. Integrate a PCI-compliant payment gateway for production.</p>
+        <div id="cart" class="notice"></div>
+
+        <form id="checkout-form">
+          <label>
+            Cardholder name<br />
+            <input type="text" id="card-name" autocomplete="cc-name" required />
+          </label>
+
+          <label>
+            Card number<br />
+            <input type="text" id="card-number" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="cc-number" required />
+          </label>
+
+          <div class="row">
+            <div class="field">
+              <label>
+                Expiry (MM/YY)<br />
+                <input type="text" id="card-expiry" placeholder="MM/YY" autocomplete="cc-exp" required />
+              </label>
+            </div>
+            <div class="field">
+              <label>
+                CVV<br />
+                <input type="password" id="card-cvv" inputmode="numeric" maxlength="4" autocomplete="cc-csc" required />
+              </label>
+            </div>
+          </div>
+
+          <div class="dialog-actions">
+            <button type="button" class="btn btn-ghost" onclick="closeCheckout()">Close</button>
+            <button type="submit" class="btn btn-primary">Pay Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Details Modal (populated from .notice inside each menu-card) -->
+    <div class="dialog" id="details" style="display:none;">
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="details-title">
+        <div class="details-header">
+          <img id="details-thumb" class="menu-thumb" src="" alt="" style="max-width:120px;display:block;margin-bottom:8px;" />
+          <h3 id="details-title">Item</h3>
+        </div>
+        <div id="details-desc" class="notice">Description will appear here.</div>
+        <div class="dialog-actions">
+          <button class="btn btn-ghost" onclick="closeDetails()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div class="dialog" id="reservation" style="display:none;">
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="reservation-title">
+        <h3 id="reservation-title">Make a Reservation</h3>
+        <form id="reservation-form">
+          <label>
+            Name<br />
+            <input type="text" id="res-name" required />
+          </label>
+          <label>
+            Phone or Email<br />
+            <input type="text" id="res-contact" required />
+          </label>
+          <label>
+            Date<br />
+            <input type="date" id="res-date" required />
+          </label>
+          <label>
+            Time<br />
+            <input type="time" id="res-time" required />
+          </label>
+          <label>
+            Party size<br />
+            <input type="number" id="res-party" min="1" value="2" required />
+          </label>
+          <div class="dialog-actions">
+            <button type="button" class="btn btn-ghost" onclick="closeReservation()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Request Reservation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="dialog" id="contact" style="display:none;">
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <h3 id="contact-title">Contact Us</h3>
+        <form id="contact-form">
+          <label>
+            Name<br />
+            <input type="text" id="contact-name" required />
+          </label>
+          <label>
+            Email<br />
+            <input type="email" id="contact-email" required />
+          </label>
+          <label>
+            Message<br />
+            <textarea id="contact-message" rows="4" required></textarea>
+          </label>
+          <div class="dialog-actions">
+            <button type="button" class="btn btn-ghost" onclick="closeContact()">Close</button>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  <!-- Google Maps JS API: replace key and restrict it in Google Cloud Console -->
+  <!-- Load Maps with callback=initMap so the API calls our initMap function when it finishes loading -->
+  <script defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCW1P0yjVMnge8sJ5csaRaaqdpcqNwAro8&callback=initMap"></script>
+</body>
+</html>

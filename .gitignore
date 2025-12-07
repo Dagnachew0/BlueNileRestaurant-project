@@ -1,0 +1,44 @@
+# Maven / Java
+target/
+*.class
+*.log
+*.jar
+*.war
+*.ear
+
+# IDE / Editor
+/.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.vscode/
+
+# Eclipse
+bin/
+.metadata
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Application
+*.db
+database.mv.db
+database.trace.db
+
+# Maven wrapper
+.mvn/
+
+# build output
+target/
+
+# node (if any frontend)
+node_modules/
+
+# distribution archives
+*.zip
+*.tar.gz
+*.rar

@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blue Nile — Home (Demo Full‑Stack)</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Blue Nile Restaurant — Demo Full‑Stack App</h1>
+    <nav><a href="/Home.html">Home</a> | <a href="/Menu.html">Menu</a></nav>
+  </header>
+  <main>
+    <section id="search">
+      <h2>Find Nearby Restaurants</h2>
+      <label>Radius (miles): <input id="radius" type="number" min="1" value="20"></label>
+      <button id="findBtn">Find Nearby</button>
+      <p class="hint">Tip: Allow location access in your browser or use the fallback location (Columbus, OH).</p>
+    </section>
+
+    <section id="results">
+      <!-- Restaurants will be rendered here -->
+    </section>
+
+    <section id="reservationResult"></section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <label>Name: <input name="name" required></label><br>
+        <label>Email: <input name="email" type="email" required></label><br>
+        <label>Message:<br><textarea name="message" rows="4" required></textarea></label><br>
+        <button type="submit">Send</button>
+      </form>
+      <div id="contactStatus"></div>
+    </section>
+  </main>
+  <footer>
+    <small>Demo app — data is in-memory only.</small>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
